@@ -2,8 +2,8 @@
 
 **Author:** Shoriful Islam  
 **Institution:** COMSATS University Islamabad  
-**Course Context:** *Stanford Probability for AI* final project  
-**Live Demo:** `[https://probability-of-victory.vercel.app/]`
+**Course Context:** Stanford Probability for AI 
+**Live Demo:** [https://probability-of-victory.vercel.app/]
 
 ---
 
