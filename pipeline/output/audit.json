@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-20T05:53:48Z",
+  "source": {
+    "dataset_name": "Chess Game Dataset (Lichess)",
+    "author": "datasnaek (Mitchell J)",
+    "url": "https://www.kaggle.com/datasets/datasnaek/chess",
+    "license": "CC0: Public Domain",
+    "input_file": "public/assets/aistudio/games_e7aadff1.csv",
+    "file_size_bytes": 7672655,
+    "sha256": "e7aadff104a610afb5403caf81c1461babecb0dc87760ff5eea7dc0e7a4a8129"
+  },
+  "dimensions": {
+    "raw_rows": 20058,
+    "column_count": 16,
+    "columns": [
+      "id",
+      "rated",
+      "created_at",
+      "last_move_at",
+      "turns",
+      "victory_status",
+      "winner",
+      "increment_code",
+      "white_id",
+      "white_rating",
+      "black_id",
+      "black_rating",
+      "moves",
+      "opening_eco",
+      "opening_name",
+      "opening_ply"
+    ],
+    "unique_game_ids": 19113
+  },
+  "missing_values": {
+    "id": 0,
+    "rated": 0,
+    "created_at": 0,
+    "last_move_at": 0,
+    "turns": 0,
+    "victory_status": 0,
+    "winner": 0,
+    "increment_code": 0,
+    "white_id": 0,
+    "white_rating": 0,
+    "black_id": 0,
+    "black_rating": 0,
+    "moves": 0,
+    "opening_eco": 0,
+    "opening_name": 0,
+    "opening_ply": 0
+  },
+  "total_missing_cells": 0,
+  "duplicates": {
+    "exact_duplicate_rows": 429,
+    "unique_ids_duplicated": 813,
+    "extra_rows_from_duplicate_ids": 945,
+    "conflicting_duplicate_ids_formatting": 516,
+    "conflicting_duplicate_ids_analytical": 0,
+    "conflicting_duplicate_ids_rated_value": 0,
+    "differing_columns_in_duplicate_ids": {
+      "rated": 516,
+      "created_at": 516,
+      "last_move_at": 516
+    },
+    "duplicate_ids_recoverable_with_exact_timestamp": 799,
+    "explanation": "All formatting conflicts across duplicate IDs occur solely in boolean casing ('TRUE'/'FALSE' vs 'True'/'False') and Excel-rounded 6-digit scientific-notation timestamps (e.g., 1.50421E+12). Zero duplicate IDs conflict on ratings, winner, victory_status, player IDs, turns, increment_code, opening, or moves."
+  },
+  "validation": {
+    "invalid_rated": 0,
+    "invalid_winner": 0,
+    "invalid_white_rating": 0,
+    "invalid_black_rating": 0,
+    "invalid_created_at": 0,
+    "scientific_notation_created_at_rows": 9287,
+    "scientific_notation_last_move_at_rows": 9287,
+    "self_play_games_raw": 2,
+    "turns_le_1_raw": 18,
+    "has_variant_column": false,
+    "has_explicit_speed_column": false,
+    "unique_eco_codes": 365
+  },
+  "raw_distributions": {
+    "rated_casing": {
+      "True": 8723,
+      "TRUE": 7432,
+      "False": 2048,
+      "FALSE": 1855
+    },
+    "victory_status": {
+      "resign": 11147,
+      "mate": 6325,
+      "outoftime": 1680,
+      "draw": 906
+    },
+    "winner": {
+      "white": 10001,
+      "black": 9107,
+      "draw": 950
+    },
+    "victory_status_x_winner": {
+      "draw|draw": 906,
+      "mate|black": 2981,
+      "mate|white": 3344,
+      "outoftime|black": 823,
+      "outoftime|draw": 44,
+      "outoftime|white": 813,
+      "resign|black": 5303,
+      "resign|white": 5844
+    }
+  },
+  "timestamps_dedup": {
+    "min_ms": 1376771633173.0,
+    "max_ms": 1504493143790.0,
+    "min_utc": "2013-08-17T20:33:53Z",
+    "max_utc": "2017-09-04T02:45:43Z",
+    "unique_timestamps": 13082,
+    "year_counts_all_dedup": {
+      "2013": 53,
+      "2014": 1180,
+      "2015": 1222,
+      "2016": 3570,
+      "2017": 13088
+    },
+    "year_counts_rated_dedup": {
+      "2013": 45,
+      "2014": 928,
+      "2015": 1027,
+      "2016": 2883,
+      "2017": 10584
+    }
+  },
+  "players_dedup": {
+    "unique_players": 15635,
+    "mean_games_per_player": 2.44,
+    "median_games_per_player": 1.0,
+    "players_with_10_plus_games": 670,
+    "players_with_50_plus_games": 7,
+    "players_with_100_plus_games": 0,
+    "top_10_players": [
+      {
+        "player_id": "dipset",
+        "games": 51
+      },
+      {
+        "player_id": "juncinmestrella",
+        "games": 50
+      },
+      {
+        "player_id": "fandm-lancaster",
+        "games": 50
+      },
+      {
+        "player_id": "kevchod",
+        "games": 50
+      },
+      {
+        "player_id": "blazingdragon",
+        "games": 50
+      },
+      {
+        "player_id": "robixy",
+        "games": 50
+      },
+      {
+        "player_id": "zapala",
+        "games": 50
+      },
+      {
+        "player_id": "taranga",
+        "games": 49
+      },
+      {
+        "player_id": "pavelsps",
+        "games": 49
+      },
+      {
+        "player_id": "derspiegel",
+        "games": 49
+      }
+    ]
+  },
+  "rated_dedup_summary": {
+    "count": 15467,
+    "white_rating": {
+      "count": 15467,
+      "min": 784.0,
+      "p05": 1151.0,
+      "p25": 1399.0,
+      "median": 1577.0,
+      "mean": 1597.64,
+      "std": 283.58,
+      "p75": 1794.0,
+      "p95": 2095.0,
+      "max": 2622.0
+    },
+    "black_rating": {
+      "count": 15467,
+      "min": 789.0,
+      "p05": 1143.0,
+      "p25": 1392.0,
+      "median": 1574.0,
+      "mean": 1593.89,
+      "std": 289.02,
+      "p75": 1792.0,
+      "p95": 2104.0,
+      "max": 2588.0
+    },
+    "rating_diff_white_minus_black": {
+      "count": 15467,
+      "min": -1290.0,
+      "p05": -362.0,
+      "p25": -98.0,
+      "median": 3.0,
+      "mean": 3.74,
+      "std": 218.29,
+      "p75": 108.0,
+      "p95": 368.0,
+      "max": 1056.0
+    },
+    "turns": {
+      "count": 15467,
+      "min": 1.0,
+      "p05": 15.0,
+      "p25": 39.0,
+      "median": 57.0,
+      "mean": 61.96,
+      "std": 33.65,
+      "p75": 80.0,
+      "p95": 126.0,
+      "max": 349.0
+    },
+    "unique_increment_codes": 349,
+    "top_12_increment_codes": [
+      {
+        "code": "10+0",
+        "count": 6502,
+        "share": 0.4204
+      },
+      {
+        "code": "15+0",
+        "count": 928,
+        "share": 0.06
+      },
+      {
+        "code": "15+15",
+        "count": 698,
+        "share": 0.0451
+      },
+      {
+        "code": "5+5",
+        "count": 557,
+        "share": 0.036
+      },
+      {
+        "code": "5+8",
+        "count": 516,
+        "share": 0.0334
+      },
+      {
+        "code": "8+0",
+        "count": 487,
+        "share": 0.0315
+      },
+      {
+        "code": "10+5",
+        "count": 403,
+        "share": 0.0261
+      },
+      {
+        "code": "15+10",
+        "count": 342,
+        "share": 0.0221
+      },
+      {
+        "code": "20+0",
+        "count": 278,
+        "share": 0.018
+      },
+      {
+        "code": "10+10",
+        "count": 242,
+        "share": 0.0156
+      },
+      {
+        "code": "30+0",
+        "count": 241,
+        "share": 0.0156
+      },
+      {
+        "code": "15+5",
+        "count": 231,
+        "share": 0.0149
+      }
+    ],
+    "estimated_speed_bands_modern_formula": {
+      "rapid_band": {
+        "count": 13429,
+        "share": 0.8682
+      },
+      "classical_band": {
+        "count": 2034,
+        "share": 0.1315
+      },
+      "blitz": {
+        "count": 4,
+        "share": 0.0003
+      }
+    },
+    "time_control_note": "No explicit speed/time-control category column exists in this CSV. Estimated durations use Lichess's modern formula (base*60 + 40*increment); however, during 2013-2017 Lichess grouped most Rapid-band games into Classical. Do not claim this dataset contains Rapid games only."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "The Probability of Victory",
+  "description": "An empirical multinomial logistic regression study of 15,466 rated Lichess chess games examining how online rating differences predict game outcomes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

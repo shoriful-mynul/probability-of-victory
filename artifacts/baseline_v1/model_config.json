@@ -1,0 +1,40 @@
+{
+  "baseline_id": "baseline_v1",
+  "status": "frozen_immutable",
+  "frozen_at_utc": "2026-12-19T22:07:00Z",
+  "model_family": "multinomial_logistic_regression",
+  "regularization": "none_unregularized_mle",
+  "optimizer": "damped_newton_raphson_armijo_line_search",
+  "convergence_criterion": "max_abs_gradient < 1e-10 or relative_gradient < 1e-10",
+  "random_seed": 42,
+  "predictor": {
+    "name": "rating_diff",
+    "formula": "white_rating - black_rating",
+    "internal_scale_divisor": 400.0
+  },
+  "target": {
+    "classes": ["white", "draw", "black"],
+    "reference_class": "black",
+    "white_score_mapping": { "white": 1.0, "draw": 0.5, "black": 0.0 }
+  },
+  "decision_rule": "argmax_class_probability",
+  "eligibility_rules": {
+    "deduplication": "by game id, preferring non-scientific-notation created_at timestamp",
+    "rated_only": true,
+    "exclude_self_play": true,
+    "keep_turns_le_1": true
+  },
+  "split_strategy": {
+    "type": "chronological_atomic_timestamp_80_20",
+    "sort_key": ["created_at_ms", "id"],
+    "atomic_boundary_ties": true,
+    "target_train_fraction": 0.8
+  },
+  "dataset_source": {
+    "name": "Chess Game Dataset (Lichess)",
+    "author": "datasnaek (Mitchell J)",
+    "url": "https://www.kaggle.com/datasets/datasnaek/chess",
+    "license": "CC0: Public Domain",
+    "access_date": "2026-12-19"
+  }
+}

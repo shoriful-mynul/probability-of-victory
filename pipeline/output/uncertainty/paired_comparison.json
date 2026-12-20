@@ -1,0 +1,105 @@
+{
+  "bootstrap_replicates": 2000,
+  "random_seed": 42,
+  "test_n": 3093,
+  "same_indices_used_for_both_models": true,
+  "interpretation_note": "A better point estimate does not establish statistical improvement. Formal hypothesis testing is reported separately where executed; these bootstrap intervals reflect conditional test-set resampling variability only.",
+  "uncertainty_caveats": [
+    "These 95% percentile intervals quantify resampling uncertainty over the fixed held-out test set (n = 3,093), conditional on the already-fitted models and predictions.",
+    "They do NOT capture model-fitting uncertainty, dataset-selection/convenience-sampling uncertainty, player-overlap dependence (65.8% train/test overlap), generalization to all Lichess players, or timestamp-rounding uncertainty (10 ambiguous boundary test games).",
+    "Do not present these as population-representative confidence intervals."
+  ],
+  "comparisons": {
+    "accuracy": {
+      "primary_point": 0.61235,
+      "secondary_point": 0.60944,
+      "diff_secondary_minus_primary": -0.00291,
+      "direction_convention": "higher_is_better",
+      "diff_definition": "secondary - primary",
+      "ci95_low": -0.00647,
+      "ci95_high": 0.00065,
+      "bootstrap_mean": -0.0029,
+      "bootstrap_std": 0.00179,
+      "ci_includes_zero": true,
+      "point_favors": "primary"
+    },
+    "multiclass_log_loss_nat": {
+      "primary_point": 0.7865,
+      "secondary_point": 0.78611,
+      "diff_secondary_minus_primary": -0.00039,
+      "direction_convention": "lower_is_better",
+      "diff_definition": "secondary - primary",
+      "ci95_low": -0.00203,
+      "ci95_high": 0.00109,
+      "bootstrap_mean": -0.00041,
+      "bootstrap_std": 0.0008,
+      "ci_includes_zero": true,
+      "point_favors": "secondary"
+    },
+    "multiclass_brier_score": {
+      "primary_point": 0.48473,
+      "secondary_point": 0.48475,
+      "diff_secondary_minus_primary": 2e-05,
+      "direction_convention": "lower_is_better",
+      "diff_definition": "secondary - primary",
+      "ci95_low": -0.00033,
+      "ci95_high": 0.00034,
+      "bootstrap_mean": 2e-05,
+      "bootstrap_std": 0.00017,
+      "ci_includes_zero": true,
+      "point_favors": "primary"
+    },
+    "white_score_brier_score": {
+      "primary_point": 0.20759,
+      "secondary_point": 0.20765,
+      "diff_secondary_minus_primary": 6e-05,
+      "direction_convention": "lower_is_better",
+      "diff_definition": "secondary - primary",
+      "ci95_low": -7e-05,
+      "ci95_high": 0.00017,
+      "bootstrap_mean": 6e-05,
+      "bootstrap_std": 6e-05,
+      "ci_includes_zero": true,
+      "point_favors": "primary"
+    },
+    "macro_f1": {
+      "primary_point": 0.41595,
+      "secondary_point": 0.41418,
+      "diff_secondary_minus_primary": -0.00177,
+      "direction_convention": "higher_is_better",
+      "diff_definition": "secondary - primary",
+      "ci95_low": -0.00413,
+      "ci95_high": 0.00056,
+      "bootstrap_mean": -0.00177,
+      "bootstrap_std": 0.00122,
+      "ci_includes_zero": true,
+      "point_favors": "primary"
+    },
+    "weighted_f1": {
+      "primary_point": 0.59495,
+      "secondary_point": 0.59236,
+      "diff_secondary_minus_primary": -0.00259,
+      "direction_convention": "higher_is_better",
+      "diff_definition": "secondary - primary",
+      "ci95_low": -0.00594,
+      "ci95_high": 0.00074,
+      "bootstrap_mean": -0.00258,
+      "bootstrap_std": 0.00173,
+      "ci_includes_zero": true,
+      "point_favors": "primary"
+    },
+    "balanced_accuracy": {
+      "primary_point": 0.42691,
+      "secondary_point": 0.42502,
+      "diff_secondary_minus_primary": -0.00189,
+      "direction_convention": "higher_is_better",
+      "diff_definition": "secondary - primary",
+      "ci95_low": -0.00436,
+      "ci95_high": 0.0005,
+      "bootstrap_mean": -0.00188,
+      "bootstrap_std": 0.00124,
+      "ci_includes_zero": true,
+      "point_favors": "primary"
+    }
+  }
+}

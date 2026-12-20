@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Raw datasets & local data storage (do not commit)
+/data/
+public/assets/aistudio/*.csv
+pipeline/output/cleaned_games.csv
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+

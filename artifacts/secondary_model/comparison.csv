@@ -1,0 +1,13 @@
+metric,primary,secondary,diff_secondary_minus_primary,direction_convention,better_model
+accuracy,0.61235,0.60944,-0.00291,higher_is_better,primary
+multiclass_log_loss_nat,0.7865,0.78611,-0.00039,lower_is_better,secondary
+mean_neg_log10_likelihood,0.34157,0.3414,-0.00017,lower_is_better,secondary
+test_mcfadden_pseudo_r2,0.07878,0.07924,0.00046,higher_is_better,secondary
+multiclass_brier_score,0.48473,0.48475,2e-05,lower_is_better,primary
+white_score_brier_score,0.20759,0.20765,6e-05,lower_is_better,primary
+macro_f1,0.41595,0.41418,-0.00177,higher_is_better,primary
+weighted_f1,0.59495,0.59236,-0.00259,higher_is_better,primary
+balanced_accuracy,0.42691,0.42502,-0.00189,higher_is_better,primary
+decile_ece_white_score,0.0248,0.02805,0.00325,lower_is_better,primary
+decile_mace_white_score,0.02481,0.02805,0.00324,lower_is_better,primary
+draw_predictions,0,0,0,diagnostic_only,n/a

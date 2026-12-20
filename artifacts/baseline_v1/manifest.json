@@ -1,0 +1,245 @@
+{
+  "manifest_version": "1.0.0",
+  "baseline_id": "baseline_v1",
+  "status": "frozen_immutable",
+  "created_at_utc": "2026-12-20T06:07:34Z",
+  "protection_rules": [
+    "Do not retrain or overwrite the primary model in baseline_v1.",
+    "Do not alter original test predictions or primary results JSON.",
+    "Do not remove existing audit evidence.",
+    "Secondary experiments must use separate files and output directories."
+  ],
+  "dataset_reference": {
+    "raw_dataset": {
+      "path": "public/assets/aistudio/games_e7aadff1.csv",
+      "committed_to_git": false,
+      "copied_into_baseline_dir": false,
+      "size_bytes": 7672655,
+      "sha256": "e7aadff104a610afb5403caf81c1461babecb0dc87760ff5eea7dc0e7a4a8129"
+    },
+    "cleaned_dataset": {
+      "path": "pipeline/output/cleaned_games.csv",
+      "committed_to_git": false,
+      "copied_into_baseline_dir": false,
+      "size_bytes": 2106154,
+      "sha256": "4dadc263041e3c02057423cf32afbdb947539532bfe47d90912b1273c05d1102"
+    }
+  },
+  "model_config_path": "artifacts/baseline_v1/model_config.json",
+  "counts": {
+    "raw_rows": 20058,
+    "analyzed_games": 15466,
+    "total_excluded": 4592,
+    "exclusions": {
+      "duplicate_game_id": 945,
+      "unrated_games": 3646,
+      "invalid_rated_flag": 0,
+      "invalid_timestamp": 0,
+      "invalid_rating": 0,
+      "invalid_outcome": 0,
+      "self_play_same_player_id": 1
+    },
+    "train_games": 12373,
+    "test_games": 3093,
+    "conservation_verified": true
+  },
+  "model_summary": {
+    "family": "multinomial_logistic_regression",
+    "predictor": "white_rating - black_rating",
+    "reference_class": "black",
+    "random_seed": 42,
+    "converged": true,
+    "iterations": 6,
+    "max_abs_gradient": 5.813544090571554e-13,
+    "theta_scaled_400": [
+      0.07501451779654734,
+      1.7460583122789155,
+      -2.277744069119371,
+      0.7472101188535615
+    ]
+  },
+  "primary_test_metrics": {
+    "n_test": 3093,
+    "accuracy": 0.61235,
+    "majority_class_accuracy": 0.49693,
+    "decisive_accuracy": 0.64378,
+    "multiclass_log_loss_nat": 0.7865,
+    "null_log_loss_nat": 0.85376,
+    "mean_neg_log10_likelihood": 0.34157,
+    "test_mcfadden_pseudo_r2": 0.07878,
+    "multiclass_brier_score": 0.48473,
+    "white_score_brier_score": 0.20759,
+    "decile_ece_white_score": 0.0248,
+    "decile_mace_white_score": 0.02482,
+    "decile_mace_unrounded_csv": 0.02481,
+    "fixed_width_ece_white_score": 0.02315,
+    "class_decile_ece": {
+      "white": 0.02107,
+      "draw": 0.00748,
+      "black": 0.031
+    },
+    "expected_white_score_mean": 0.51696,
+    "actual_white_score_mean": 0.52134,
+    "macro_f1": 0.416,
+    "weighted_f1": 0.5949,
+    "balanced_accuracy": 0.4269,
+    "draw_predictions": 0,
+    "confusion_matrix_counts": [
+      [
+        1101,
+        0,
+        436
+      ],
+      [
+        94,
+        0,
+        57
+      ],
+      [
+        612,
+        0,
+        793
+      ]
+    ]
+  },
+  "timestamp_and_provenance_limitations": {
+    "observed_period_raw_utc": [
+      "2013-08-17T20:33:53Z",
+      "2017-09-04T02:45:43Z"
+    ],
+    "observed_period_analyzed_utc": [
+      "2013-08-17T20:37:48Z",
+      "2017-09-04T02:45:43Z"
+    ],
+    "share_in_2017": 0.6843,
+    "excel_corrupted_csv_lines": "2-9288 (9,287 rows; 6-sig-fig sci notation + uppercase booleans)",
+    "exact_timestamp_csv_lines": "9289-20059 (10,771 rows; full ms precision + title-case booleans)",
+    "conflicting_duplicate_ids_formatting": 516,
+    "conflicting_duplicate_ids_exact_recoverable": 516,
+    "conflicting_duplicate_ids_analytical": 0,
+    "max_verified_rounding_error_ms": 4983775,
+    "max_verified_rounding_error_hours": 1.384,
+    "unrecoverable_rounded_unique_rated_games": 7068,
+    "unrecoverable_rounded_share": 0.457,
+    "unrecoverable_in_train": 6142,
+    "unrecoverable_in_test": 926,
+    "ambiguous_boundary_test_games_pm_1_389h": 10,
+    "ambiguous_boundary_game_ids": [
+      "EbDAC4Vx",
+      "JaqSGaaU",
+      "M01xj3cN",
+      "NR5u82W9",
+      "SC5idnKs",
+      "SeEEpEXK",
+      "lCpgR02E",
+      "osPCRdxJ",
+      "p80h54Rh",
+      "urdHwpWQ"
+    ],
+    "worst_case_lower_bound_games_changing_side": 20,
+    "worst_case_upper_bound_games_changing_side": 0,
+    "naive_first_row_dedup_games_changing_side": 2,
+    "player_overlap_count": 588,
+    "test_games_with_seen_player": 2035,
+    "test_games_with_both_players_seen": 276
+  },
+  "preserved_files": [
+    {
+      "path": "artifacts/baseline_v1/model_config.json",
+      "original_path": null,
+      "size_bytes": 1350,
+      "sha256": "ea109f8c62455cfa97cb2373878685e4c0730a0babab7c79071fe282a8d0d2c6"
+    },
+    {
+      "path": "artifacts/baseline_v1/validation-summary.md",
+      "original_path": null,
+      "size_bytes": 3460,
+      "sha256": "9f5b166da0010468f90537c4c5d99da28872bbd2231b7c4e5a500fce5f589760"
+    },
+    {
+      "path": "artifacts/baseline_v1/pipeline/data_audit.py",
+      "original_path": "pipeline/data_audit.py",
+      "size_bytes": 16608,
+      "sha256": "5b7a198e04cc1419b78332b25b79f6c047e77ab72b873fcb5bb9d6c5d1c3f478",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/pipeline/analyze.py",
+      "original_path": "pipeline/analyze.py",
+      "size_bytes": 46341,
+      "sha256": "21a3fc53de1eb47ffa12af9a670a6c07eb5154fd1689c3f61f7a01e008132540",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/pipeline/requirements.txt",
+      "original_path": "pipeline/requirements.txt",
+      "size_bytes": 321,
+      "sha256": "3267419066e2a597855b14593478fbe922d2ef132448d10b2d54af10f2852c26",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/pipeline/README.md",
+      "original_path": "pipeline/README.md",
+      "size_bytes": 2799,
+      "sha256": "f958f9027201b4f899f37b56b3a8957ab36feddbd89a51928714ed7573c30257",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/outputs/audit.json",
+      "original_path": "pipeline/output/audit.json",
+      "size_bytes": 7240,
+      "sha256": "03be3c5e4a7a5192092c756dfeeef5e9d07c1ab32a56bf4d9dd9a7f6eb7242ec",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/outputs/results.json",
+      "original_path": "pipeline/output/results.json",
+      "size_bytes": 41920,
+      "sha256": "ff4f0dc34342c1e55f5f68be776bb3fc07a7bfdebc1c4fbdf85752668bca1589",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/outputs/test_metrics.csv",
+      "original_path": "pipeline/output/test_metrics.csv",
+      "size_bytes": 908,
+      "sha256": "8d2b9b43c26cc4f4e8d84c3b63a6d27c0262c31c3758d1ca1b6f1b225da31124",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/outputs/test_predictions.csv",
+      "original_path": "pipeline/output/test_predictions.csv",
+      "size_bytes": 253054,
+      "sha256": "d2e68ab4a6ea984cb554c3b46374d2c731a48bba42cd2d27ae3782ac45167efe",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/web_data/analysis.json",
+      "original_path": "src/data/analysis.json",
+      "size_bytes": 41920,
+      "sha256": "ff4f0dc34342c1e55f5f68be776bb3fc07a7bfdebc1c4fbdf85752668bca1589",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/docs/RESEARCH-REPORT.md",
+      "original_path": "writeup/RESEARCH-REPORT.md",
+      "size_bytes": 21750,
+      "sha256": "9ca735f7b4b19e72a3c21f22666516540e5bb503ff738f953bac8a14392c740c",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/docs/SOURCES.md",
+      "original_path": "SOURCES.md",
+      "size_bytes": 3048,
+      "sha256": "8343f40e5d300883871ef8d6c4b8f200b702f68360926b5972f41ac4da3b78fa",
+      "matches_original": true
+    },
+    {
+      "path": "artifacts/baseline_v1/docs/README.md",
+      "original_path": "README.md",
+      "size_bytes": 2889,
+      "sha256": "90976fd66eb772f8d20443e2d22228210374d91a7c1a68e318fcb727f07f2e37",
+      "matches_original": true
+    }
+  ],
+  "all_copied_files_match_originals": true
+}

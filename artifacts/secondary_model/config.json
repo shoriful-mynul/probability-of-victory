@@ -1,0 +1,27 @@
+{
+  "experiment_id": "secondary_exploratory_avg_rating_v1",
+  "label": "exploratory",
+  "baseline_reference": "artifacts/baseline_v1/manifest.json",
+  "cleaned_dataset_sha256": "4dadc263041e3c02057423cf32afbdb947539532bfe47d90912b1273c05d1102",
+  "random_seed": 42,
+  "formula_primary": "Outcome ~ rating_difference",
+  "formula_secondary": "Outcome ~ rating_difference + average_rating",
+  "feature_definitions": {
+    "rating_difference": "white_rating - black_rating",
+    "average_rating": "(white_rating + black_rating) / 2"
+  },
+  "standardization_train_only": {
+    "rating_diff_mean": 4.694415,
+    "rating_diff_std": 226.888448,
+    "average_rating_mean": 1578.946092,
+    "average_rating_std": 265.541194,
+    "pearson_r_train": -0.033798
+  },
+  "optimizer": "damped_newton_raphson_armijo_line_search",
+  "regularization": "none_unregularized_mle",
+  "reference_class": "black",
+  "train_n": 12373,
+  "test_n": 3093,
+  "exact_split_ids_verified_vs_baseline_v1": true,
+  "missing_features_count": 0
+}

@@ -1,0 +1,8 @@
+# Pipeline dependencies
+# Core pipeline (data_audit.py and analyze.py) uses Python >= 3.10 standard library only
+# for zero-dependency reproducibility in restricted environments.
+#
+# Optional packages for independent cross-verification against scikit-learn / pandas:
+# pandas>=2.0.0
+# numpy>=1.24.0
+# scikit-learn>=1.3.0

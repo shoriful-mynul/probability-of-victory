@@ -1,0 +1,153 @@
+{
+  "causality_warning": "All coefficients describe statistical associations in this selected-user Lichess archive (2013\u20132017) and must NOT be interpreted as causal effects.",
+  "primary_model": {
+    "reference_class": "black",
+    "formula": "log(P(k)/P(black)) = alpha_k + beta_k * (rating_diff / 400)",
+    "per_100_points": {
+      "white_intercept": {
+        "name": "white_intercept",
+        "estimate": 0.07501451779654734,
+        "std_error": 0.01996522783171648,
+        "z_stat": 3.757258290705821,
+        "p_value": 0.00017178516173707597,
+        "ci95_low": 0.03588339030324633,
+        "ci95_high": 0.11414564528984836
+      },
+      "white_slope_100": {
+        "name": "white_slope_100",
+        "estimate": 0.4365145780697289,
+        "std_error": 0.011524700103728028,
+        "z_stat": 37.87643705613862,
+        "p_value": 6.288111408e-314,
+        "ci95_low": 0.4139265809337969,
+        "ci95_high": 0.45910257520566083
+      },
+      "draw_intercept": {
+        "name": "draw_intercept",
+        "estimate": -2.277744069119371,
+        "std_error": 0.045691788385836034,
+        "z_stat": -49.850184236287134,
+        "p_value": 0.0,
+        "ci95_low": -2.3672983287448353,
+        "ci95_high": -2.1881898094939065
+      },
+      "draw_slope_100": {
+        "name": "draw_slope_100",
+        "estimate": 0.18680252971339037,
+        "std_error": 0.023361897820629758,
+        "z_stat": 7.996034018624725,
+        "p_value": 1.2849089482185058e-15,
+        "ci95_low": 0.14101405137445128,
+        "ci95_high": 0.23259100805232946
+      }
+    },
+    "interpretation": {
+      "white_intercept": "Positive (+0.0750, p = 0.00017): at equal ratings (rating_diff = 0), White has slightly higher odds of winning than Black (modest first-move association).",
+      "white_slope_100": "Positive (+0.4365 per +100 pts, OR = 1.547): higher White rating relative to Black strongly increases White-win odds versus Black-win odds.",
+      "draw_intercept": "Strongly negative (-2.2777): draws are much rarer than Black wins at equal ratings.",
+      "draw_slope_100": "Positive (+0.1868 per +100 pts, OR = 1.205): relative to Black wins (reference), draws become more likely as White's rating rises relative to Black's. This reflects Black-win probability collapsing faster than draw probability, not draws rising monotonically at extreme mismatches (p_draw peaks at rating_diff = -85, value 0.04776)."
+    }
+  },
+  "secondary_exploratory_model": {
+    "reference_class": "black",
+    "formula": "log(P(k)/P(black)) = alpha_k + b1_k * z(rating_diff) + b2_k * z(average_rating)",
+    "per_100_points": {
+      "white_slope_diff_per_100": {
+        "name": "white_slope_diff_per_100",
+        "estimate": 0.43632,
+        "std_error": 0.011526,
+        "z_stat": 37.8541,
+        "p_value": 1.46430158097e-313,
+        "ci95_low": 0.413729,
+        "ci95_high": 0.458912,
+        "odds_ratio_per_100": 1.547
+      },
+      "white_slope_avg_per_100": {
+        "name": "white_slope_avg_per_100",
+        "estimate": -0.006199,
+        "std_error": 0.007494,
+        "z_stat": -0.8272,
+        "p_value": 0.40814682611408226,
+        "ci95_low": -0.020886,
+        "ci95_high": 0.008489,
+        "odds_ratio_per_100": 0.9938
+      },
+      "draw_slope_diff_per_100": {
+        "name": "draw_slope_diff_per_100",
+        "estimate": 0.188929,
+        "std_error": 0.023391,
+        "z_stat": 8.077,
+        "p_value": 6.636858665678564e-16,
+        "ci95_low": 0.143083,
+        "ci95_high": 0.234774,
+        "odds_ratio_per_100": 1.208
+      },
+      "draw_slope_avg_per_100": {
+        "name": "draw_slope_avg_per_100",
+        "estimate": 0.067767,
+        "std_error": 0.016758,
+        "z_stat": 4.0438,
+        "p_value": 5.259826652161521e-05,
+        "ci95_low": 0.034921,
+        "ci95_high": 0.100612,
+        "odds_ratio_per_100": 1.0701
+      }
+    },
+    "standardized": {
+      "white_intercept": {
+        "estimate": 0.095409,
+        "std_error": 0.019971,
+        "z_stat": 4.7773,
+        "p_value": 1.7765168145402754e-06,
+        "ci95_low": 0.056266,
+        "ci95_high": 0.134552
+      },
+      "white_rating_diff_z": {
+        "estimate": 0.989961,
+        "std_error": 0.026152,
+        "z_stat": 37.8541,
+        "p_value": 1.46430158097e-313,
+        "ci95_low": 0.938704,
+        "ci95_high": 1.041218
+      },
+      "white_average_rating_z": {
+        "estimate": -0.01646,
+        "std_error": 0.019899,
+        "z_stat": -0.8272,
+        "p_value": 0.40814682611408226,
+        "ci95_low": -0.055462,
+        "ci95_high": 0.022542
+      },
+      "draw_intercept": {
+        "estimate": -2.285527,
+        "std_error": 0.046456,
+        "z_stat": -49.1979,
+        "p_value": 0.0,
+        "ci95_low": -2.376579,
+        "ci95_high": -2.194475
+      },
+      "draw_rating_diff_z": {
+        "estimate": 0.428657,
+        "std_error": 0.053071,
+        "z_stat": 8.077,
+        "p_value": 6.636858665678564e-16,
+        "ci95_low": 0.32464,
+        "ci95_high": 0.532675
+      },
+      "draw_average_rating_z": {
+        "estimate": 0.179949,
+        "std_error": 0.0445,
+        "z_stat": 4.0438,
+        "p_value": 5.259826652161521e-05,
+        "ci95_low": 0.09273,
+        "ci95_high": 0.267167
+      }
+    },
+    "interpretation": {
+      "rating_diff_effect": "Virtually unchanged after adding average_rating (White vs Black: +0.4363 vs +0.4365; Draw vs Black: +0.1889 vs +0.1868 per +100 pts), consistent with low feature correlation (r = -0.0338).",
+      "average_rating_white_vs_black": "Near zero (-0.0062 per +100 pts, p = 0.4081): average player rating does not meaningfully alter White-vs-Black win odds in this sample.",
+      "average_rating_draw_vs_black": "Positive (+0.0678 per +100 pts, p = 5.26e-05, OR = 1.070): higher-rated pairings show higher conditional draw odds relative to Black wins, though this may reflect unobserved differences in opening theory, time-control mix, or player pool rather than causation."
+    }
+  },
+  "effect_of_standardization": "Training-only z-score standardization rescales slopes from 'per 1 rating point' to 'per 1 training standard deviation' and shifts intercepts to the training-set feature means (rating_diff = 4.69, average_rating = 1578.95). It improves Newton-Raphson numerical conditioning and puts predictors on comparable SD units, while leaving fitted probabilities, log-likelihood, Wald z-statistics, p-values, and test-set predictions mathematically invariant."
+}

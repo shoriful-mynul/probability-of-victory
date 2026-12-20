@@ -1,0 +1,181 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [10 0 R 12 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Title (The Probability of Victory: Two-Page Research Brief) /Author (Shoriful Islam) /Subject (The Probability of Victory: How Predictive Are Online Chess Ratings?) /Creator (Final Submission Audit Generator) >>
+endobj
+9 0 obj
+<< /Length 10125 >>
+stream
+BT 0.110 0.100 0.090 rg /F5 16.0 Tf 1 0 0 1 46.0 732.0 Tm (The Probability of Victory  --  Two-Page Executive Research Brief) Tj ET
+0.120 0.230 0.540 RG 1.20 w 46.0 727.0 m 566.0 727.0 l S
+BT 0.280 0.260 0.240 rg /F1 8.4 Tf 1 0 0 1 46.0 710.1 Tm (Author: Shoriful Islam | Institution: COMSATS University Islamabad) Tj ET
+BT 0.280 0.260 0.240 rg /F1 8.4 Tf 1 0 0 1 46.0 698.5 Tm (Course Context: Stanford Probability for AI final project) Tj ET
+BT 0.280 0.260 0.240 rg /F1 8.4 Tf 1 0 0 1 46.0 686.9 Tm (Date: December 19, 2026) Tj ET
+BT 0.280 0.260 0.240 rg /F1 8.4 Tf 1 0 0 1 46.0 675.3 Tm (Full Report: writeup/RESEARCH-REPORT.md \(this brief summarizes, and does not replace, the full report\)) Tj ET
+0.820 0.800 0.760 RG 0.50 w 46.0 667.1 m 566.0 667.1 l S
+0.200 0.190 0.180 RG 0.60 w 46.0 657.1 m 566.0 657.1 l S
+BT 0.120 0.230 0.540 rg /F5 11.4 Tf 1 0 0 1 46.0 639.7 Tm (1. Research Question & Dataset) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 623.5 Tm (Question: How well does the difference between two players' online ratings predict the outcome of a rated chess game?) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 607.1 Tm (We analyzed the Kaggle Chess Game Dataset \(Lichess\) by datasnaek \(CC0: Public Domain; accessed 2026-12-19; 20,058 raw rows x 16) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 595.7 Tm (columns, 0 missing cells\). The archive spans August 17, 2013 - September 4, 2017 \(68.4% in 2017\) and was scraped from selected) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 584.3 Tm (Lichess users -- not randomly sampled from the platform. Ratings are Lichess Glicko-2 ratings, not FIDE Elo, and the CSV lacks) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 572.9 Tm (explicit variant, speed, and Glicko-2 RD columns.) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 556.5 Tm (Deterministic cleaning conserved every row exactly \(20,058 = 15,466 + 4,592\), removing 945 duplicate-ID rows, 3,646 unrated) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 545.1 Tm (games, and 1 rated self-play game \(rZDhnp9r\). An Excel rounding artifact affected lines 2-9,288: all 516 conflicting duplicate) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 533.7 Tm (IDs recovered exact millisecond timestamps \(0 analytical conflicts\), leaving 7,068 unique analyzed rated games \(45.7%\)) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 522.3 Tm (unrecoverably rounded. Under worst-case +/-1.389 h rounding bounds, 10 test games \(0.32% of test\) straddle the chronological) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 510.9 Tm (split cutoff \(20 games shift lower-bound; 0 upper-bound\).) Tj ET
+0.820 0.800 0.760 RG 0.50 w 46.0 500.6 m 566.0 500.6 l S
+0.200 0.190 0.180 RG 0.60 w 46.0 490.6 m 566.0 490.6 l S
+BT 0.120 0.230 0.540 rg /F5 11.4 Tf 1 0 0 1 46.0 473.2 Tm (2. Primary Model & Key Findings \(baseline_v1, Frozen\)) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 457.0 Tm (Using an atomic chronological 80/20 split \(12,373 train / 3,093 test\), we fit an unregularized 3-class multinomial logistic) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 445.6 Tm (regression \(Outcome ~ white_rating - black_rating, reference class Black win\) by exact damped Newton-Raphson MLE \(6 iterations,) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 434.2 Tm (max |g| = 5.81e-13, seed 42\).) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 417.8 Tm (Per +100 rating points favoring White:) Tj ET
+BT 0.540 0.350 0.120 rg /F2 8.6 Tf 1 0 0 1 49.0 403.9 Tm (-) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 59.0 403.9 Tm (White vs. Black: intercept +0.0750 \(p = 0.00017\), slope +0.4365 \(SE = 0.0115, p < 1e-100, OR 1.55x\).) Tj ET
+BT 0.540 0.350 0.120 rg /F2 8.6 Tf 1 0 0 1 49.0 391.5 Tm (-) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 59.0 391.5 Tm (Draw vs. Black: intercept -2.2777 \(p < 1e-100\), slope +0.1868 \(SE = 0.0234, p = 1.29e-15, OR 1.21x\).) Tj ET
+0.940 0.920 0.890 rg 46.0 368.8 520.0 14.4 re f
+0.800 0.770 0.720 RG 0.40 w 46.0 368.8 520.0 14.4 re S
+BT 0.110 0.100 0.090 rg /F2 7.4 Tf 1 0 0 1 50.0 372.8 Tm (Held-Out Test Metric \(n = 3,093\)) Tj ET
+BT 0.110 0.100 0.090 rg /F2 7.4 Tf 1 0 0 1 229.8 372.8 Tm (Primary Point) Tj ET
+BT 0.110 0.100 0.090 rg /F2 7.4 Tf 1 0 0 1 307.0 372.8 Tm (95% Bootstrap CI \(B = 2,000\)) Tj ET
+BT 0.110 0.100 0.090 rg /F2 7.4 Tf 1 0 0 1 433.4 372.8 Tm (Reference / Note) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 354.4 m 566.0 354.4 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 358.4 Tm (Classification accuracy) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 358.4 Tm (0.61235) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 327.0 358.4 Tm ([0.59554, 0.63013]) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 358.4 Tm (Majority baseline: 0.49693) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 340.0 m 566.0 340.0 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 344.0 Tm (Multiclass log loss \(nats\)) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 344.0 Tm (0.78650) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 327.0 344.0 Tm ([0.76527, 0.80637]) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 344.0 Tm (Null baseline: 0.85376) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 325.6 m 566.0 325.6 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 329.6 Tm (Mean neg. log10 likelihood) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 329.6 Tm (0.34157) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 352.8 329.6 Tm ( --) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 329.6 Tm (Test McFadden R^2: 0.07878) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 311.2 m 566.0 311.2 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 315.2 Tm (Multiclass Brier score) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 315.2 Tm (0.48473) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 327.0 315.2 Tm ([0.47277, 0.49564]) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 315.2 Tm (Lower is better) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 296.8 m 566.0 296.8 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 300.8 Tm (White-score Brier score) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 300.8 Tm (0.20759) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 327.0 300.8 Tm ([0.20262, 0.21220]) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 300.8 Tm (Score in {0, 0.5, 1}) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 282.4 m 566.0 282.4 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 286.4 Tm (Decile ECE \(White score\)) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 286.4 Tm (0.02480) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 352.8 286.4 Tm ( --) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 286.4 Tm (Mean bias: +0.00438) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 268.0 m 566.0 268.0 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 272.0 Tm (Macro F1) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 272.0 Tm (0.41595) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 327.0 272.0 Tm ([0.40476, 0.42756]) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 272.0 Tm (Draw F1 = 0.00000) Tj ET
+0.860 0.840 0.800 RG 0.35 w 46.0 253.6 m 566.0 253.6 l S
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 50.0 257.6 Tm (Balanced accuracy) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 253.6 257.6 Tm (0.42691) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 327.0 257.6 Tm ([0.41571, 0.43855]) Tj ET
+BT 0.220 0.210 0.200 rg /F1 7.4 Tf 1 0 0 1 433.4 257.6 Tm (Argmax predicts 0 draws) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 237.5 Tm (Core nuance: Rating difference produces reasonably calibrated expected White scores \(P\(W\) + 0.5 x P\(D\) within 2.48% decile) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 226.1 Tm (ECE\), yet cannot serve as a reliable 3-class classifier: because draws make up only 4.42% of games \(4.88% in test\), maximum) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 214.7 Tm (predicted draw probability peaks at 4.78% and zero draws are predicted under argmax \(Draw precision is undefined 0/0 in all) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 203.3 Tm (2,000 bootstrap replicates\).) Tj ET
+0.820 0.800 0.760 RG 0.50 w 46.0 193.0 m 566.0 193.0 l S
+0.200 0.190 0.180 RG 0.60 w 46.0 183.0 m 566.0 183.0 l S
+BT 0.120 0.230 0.540 rg /F5 11.4 Tf 1 0 0 1 46.0 165.6 Tm (3. Secondary Exploratory Experiment & Uncertainty) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 149.4 Tm (Adding average_rating = \(white_rating + black_rating\) / 2 on the exact frozen split IDs with training-only z-score) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 138.0 Tm (standardization revealed a detectable in-sample draw association \(+0.06777 per +100 avg points, p = 5.26e-05; nested LR chi^2 =) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 126.6 Tm (19.34, df = 2, p = 6.33e-05\). However, out of sample \(n = 3,093\), the secondary model still predicted zero draws, and every) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 115.2 Tm (paired 95% bootstrap CI \(Secondary - Primary, B = 2,000, seed 42\) spanned zero:) Tj ET
+BT 0.540 0.350 0.120 rg /F2 8.6 Tf 1 0 0 1 49.0 101.3 Tm (-) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 59.0 101.3 Tm (Accuracy: -0.00291 [-0.00647, +0.00065]) Tj ET
+BT 0.540 0.350 0.120 rg /F2 8.6 Tf 1 0 0 1 49.0 88.9 Tm (-) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 59.0 88.9 Tm (Multiclass log loss: -0.00039 [-0.00203, +0.00109]) Tj ET
+BT 0.540 0.350 0.120 rg /F2 8.6 Tf 1 0 0 1 49.0 76.5 Tm (-) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 59.0 76.5 Tm (Multiclass Brier: +0.00002 [-0.00033, +0.00034]) Tj ET
+BT 0.540 0.350 0.120 rg /F2 8.6 Tf 1 0 0 1 49.0 64.1 Tm (-) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 59.0 64.1 Tm (Macro F1: -0.00177 [-0.00413, +0.00056]) Tj ET
+0.84 0.82 0.78 RG 0.4 w 46.0 36.0 m 566.0 36.0 l S
+BT 0.48 0.46 0.43 rg /F1 7.2 Tf 1 0 0 1 46.0 26.0 Tm (Shoriful Islam | COMSATS University Islamabad | Stanford Probability for AI) Tj ET
+BT 0.48 0.46 0.43 rg /F1 7.2 Tf 1 0 0 1 530.6 26.0 Tm (Page 1 of 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2345 >>
+stream
+BT 0.52 0.49 0.46 rg /F1 7.2 Tf 1 0 0 1 46.0 764.0 Tm (The Probability of Victory: Two-Page Research Brief) Tj ET
+0.84 0.82 0.78 RG 0.4 w 46.0 759.0 m 566.0 759.0 l S
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 46.0 739.4 Tm (Thus, adding average rating provides no reliable evidence of improved held-out performance over the simpler primary baseline.) Tj ET
+0.820 0.800 0.760 RG 0.50 w 46.0 729.1 m 566.0 729.1 l S
+0.200 0.190 0.180 RG 0.60 w 46.0 719.1 m 566.0 719.1 l S
+BT 0.120 0.230 0.540 rg /F5 11.4 Tf 1 0 0 1 46.0 701.7 Tm (4. Major Limitations & Reproducibility) Tj ET
+BT 0.120 0.230 0.540 rg /F2 8.6 Tf 1 0 0 1 47.0 685.5 Tm (1.) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 685.5 Tm (Selected-user archive & period: Results describe only this 2013-2017 non-random Kaggle sample, not all Lichess games or) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 674.1 Tm (modern 2025-2026 play.) Tj ET
+BT 0.120 0.230 0.540 rg /F2 8.6 Tf 1 0 0 1 47.0 661.7 Tm (2.) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 661.7 Tm (Repeated players: 588 players appear in both train and test \(65.8% of test games involve >=1 training player; 8.9% involve) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 650.3 Tm (both\), making independence-based standard errors optimistic.) Tj ET
+BT 0.120 0.230 0.540 rg /F2 8.6 Tf 1 0 0 1 47.0 637.9 Tm (3.) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 637.9 Tm (Conditional bootstrap intervals: Intervals capture fixed test-set resampling variability only -- not model-fitting,) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 626.5 Tm (selection, overlap, or timestamp uncertainty.) Tj ET
+BT 0.120 0.230 0.540 rg /F2 8.6 Tf 1 0 0 1 47.0 614.1 Tm (4.) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 614.1 Tm (Reproducibility: Fully deterministic Python 3.10+ stdlib-only scripts \(data_audit.py, analyze.py, secondary_model.py,) Tj ET
+BT 0.200 0.190 0.180 rg /F1 8.6 Tf 1 0 0 1 63.0 602.7 Tm (uncertainty_analysis.py, seed 42\). See docs/REPRODUCIBILITY.md and artifacts/baseline_v1/manifest.json.) Tj ET
+0.84 0.82 0.78 RG 0.4 w 46.0 36.0 m 566.0 36.0 l S
+BT 0.48 0.46 0.43 rg /F1 7.2 Tf 1 0 0 1 46.0 26.0 Tm (Shoriful Islam | COMSATS University Islamabad | Stanford Probability for AI) Tj ET
+BT 0.48 0.46 0.43 rg /F1 7.2 Tf 1 0 0 1 530.6 26.0 Tm (Page 2 of 2) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R >> >> /Contents 11 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000129 00000 n 
+0000000226 00000 n 
+0000000328 00000 n 
+0000000433 00000 n 
+0000000528 00000 n 
+0000000626 00000 n 
+0000000857 00000 n 
+0000011035 00000 n 
+0000011202 00000 n 
+0000013600 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 8 0 R >>
+startxref
+13768
+%%EOF

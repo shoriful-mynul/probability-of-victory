@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f9f7f3;
+  --color-paper-muted: #f1ede6;
+  --color-ink: #1c1917;
+  --color-ink-secondary: #44403c;
+  --color-ink-muted: #68625c;
+  --color-rule: #e0dad0;
+  --color-lapis: #1e3a8a;
+  --color-lapis-soft: #eff3fb;
+  --color-bronze: #8a5a1e;
+  --color-slate-deep: #334155;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline range slider matching archival palette */
+input[type="range"].research-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #d6cfc3;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].research-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1e3a8a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(28, 25, 23, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].research-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1e3a8a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(28, 25, 23, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].research-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.35);
+}
