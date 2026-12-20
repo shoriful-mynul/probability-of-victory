@@ -2,7 +2,7 @@
 
 **Author:** Shoriful Islam  
 **Institution:** COMSATS University Islamabad  
-**Course Context:** Stanford Probability for AI 
+**Course Context:** Stanford Probability for AI  
 **Live Demo:** [https://probability-of-victory.vercel.app/]
 
 ---
